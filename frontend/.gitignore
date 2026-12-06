@@ -1,0 +1,20 @@
+# Dependencies and the Node runtime installed by frontend-maven-plugin
+node_modules/
+.node/
+
+# Build output
+dist/
+dist-demo/
+target/
+*.tsbuildinfo
+
+# Editors and logs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+.DS_Store
+
+# Playwright
+test-results/
+playwright-report/

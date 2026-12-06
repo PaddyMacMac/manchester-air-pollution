@@ -1,0 +1,41 @@
+# Maven
+target/
+
+# Generated documentation
+build/
+
+# Frontend (see also frontend/.gitignore)
+frontend/node_modules/
+frontend/.node/
+frontend/dist/
+frontend/dist-demo/
+
+# IntelliJ IDEA: project files are generated from the Maven POMs on import.
+# Shared run configurations live in .run/ and are committed.
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Other editors and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+.env.*
+application-local.yml
+*.log
+logs/
+
+# Private keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*.json
+service-account*.json

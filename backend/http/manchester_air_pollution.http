@@ -1,0 +1,87 @@
+### Manchester Air Pollution Tracker API: run these from IntelliJ's HTTP Client (choose the "local" environment).
+### "Log in" stores the token for the other requests.
+
+### Log in
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+
+> {%
+  client.global.set("token", response.body.accessToken);
+%}
+
+### Who am I
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Variables the dashboard can chart
+GET {{baseUrl}}/api/metrics
+Authorization: Bearer {{token}}
+
+### Sensors (locations)
+GET {{baseUrl}}/api/sensors
+Authorization: Bearer {{token}}
+
+### Overview for NO2
+GET {{baseUrl}}/api/dashboard/overview?metric=NO2&guide=WHO_2021
+Authorization: Bearer {{token}}
+
+### PM2.5 readings per health level under the UK Daily Air Quality Index
+GET {{baseUrl}}/api/dashboard/overview?metric=PM2_5&guide=UK_DAQI
+Authorization: Bearer {{token}}
+
+### Health guides: safe and warning limits per graded variable
+GET {{baseUrl}}/api/health-guides
+Authorization: Bearer {{token}}
+
+### PM2.5 over time, hourly averages, three city-centre sensors, morning rush hour
+GET {{baseUrl}}/api/dashboard/time-series?metric=PM2_5&bucket=HOUR&sensorIds=MCR-001&sensorIds=MCR-002&sensorIds=MCR-003&from=2026-12-02T06:00:00Z&to=2026-12-02T10:00:00Z
+Authorization: Bearer {{token}}
+
+### Average NO2 per location, leaving out CHECK_CAL readings
+GET {{baseUrl}}/api/dashboard/locations?metric=NO2&includeFlagged=false
+Authorization: Bearer {{token}}
+
+### NO2 by hour of day and site type
+GET {{baseUrl}}/api/dashboard/hourly-profile?metric=NO2
+Authorization: Bearer {{token}}
+
+### Traffic against NO2
+GET {{baseUrl}}/api/dashboard/correlation?x=VEHICLE_COUNT&y=NO2
+Authorization: Bearer {{token}}
+
+### Readings table, first page
+GET {{baseUrl}}/api/readings?page=0&size=25
+Authorization: Bearer {{token}}
+
+### Upload the raw 2 December 2026 export (ozone placeholders are cleaned on the way in)
+POST {{baseUrl}}/api/imports/file
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=mtp-boundary
+
+--mtp-boundary
+Content-Disposition: form-data; name="file"; filename="aqmesh_vivacity_manchester_2026-12-02.csv"
+Content-Type: text/csv
+
+< ../data/aqmesh_vivacity_manchester_2026-12-02.csv
+--mtp-boundary--
+
+### Import from a URL (the server downloads it; private addresses need mtp.import.url.allow-private-hosts)
+POST {{baseUrl}}/api/imports/url
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "url": "https://example.org/aqmesh-vivacity-export.csv"
+}
+
+### Import history
+GET {{baseUrl}}/api/imports?limit=20
+Authorization: Bearer {{token}}
+
+### Health (no token needed)
+GET {{baseUrl}}/actuator/health

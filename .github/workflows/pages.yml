@@ -1,0 +1,63 @@
+name: GitHub Pages
+
+# Publishes the static version of the dashboard to GitHub Pages: the Vite build in dist-demo/
+# (index.html, favicon.svg and assets/), which runs the whole app in the browser on the bundled
+# sample export, with no backend. Turn it on once in
+# Settings > Pages > Build and deployment > Source: GitHub Actions. After that it runs on every push
+# to main that changes the frontend, and from the Actions tab (Run workflow).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer run waits instead of cancelling one that is publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the static version
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - name: Unit and component tests (Vitest)
+        run: npm test
+      - name: Build the static site into dist-demo/
+        run: npm run build:demo
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: frontend/dist-demo
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

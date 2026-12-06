@@ -1,0 +1,76 @@
+# Everything has a working default: run the jar and sign in as demo / demo.
+# Environment variables override the defaults when you host it somewhere.
+spring:
+  application:
+    name: manchester_air_pollution
+  # Only used with MTP_DB_EMBEDDED=false (a PostgreSQL server of your own).
+  datasource:
+    url: ${MTP_DB_URL:jdbc:postgresql://localhost:5432/mtp}
+    username: ${MTP_DB_USERNAME:mtp}
+    password: ${MTP_DB_PASSWORD:mtp}
+  flyway:
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  mvc:
+    problemdetails:
+      enabled: true
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+mtp:
+  database:
+    # true: run PostgreSQL inside the app, with its data in the folder below (kept between runs).
+    embedded: ${MTP_DB_EMBEDDED:true}
+    directory: ${MTP_DATA_DIR:${user.home}/.manchester_air_pollution/db}
+    port: ${MTP_DB_PORT:54321}
+  security:
+    jwt:
+      # At least 32 bytes. Leave empty for a random key per start (users are logged out on restart).
+      secret: ${MTP_JWT_SECRET:}
+      ttl: 8h
+      issuer: manchester_air_pollution
+    bootstrap-admin:
+      enabled: true
+      # The sample account, shown on the sign-in page. Set MTP_ADMIN_PASSWORD to a long password
+      # before putting the app on the internet.
+      username: ${MTP_ADMIN_USERNAME:demo}
+      display-name: Demo user
+      password: ${MTP_ADMIN_PASSWORD:demo}
+    cors:
+      allowed-origins: ${MTP_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  import:
+    max-reported-errors: 200
+    url:
+      connect-timeout: 10s
+      read-timeout: 60s
+      max-size: 20MB
+      max-redirects: 3
+      allow-private-hosts: ${MTP_IMPORT_ALLOW_PRIVATE_HOSTS:false}
+  reporting:
+    zone: Europe/London
+  sample-data:
+    # Load a month of readings from the ten sites into an empty database at start-up, moved so that it
+    # ends on the day it is loaded. It does nothing once the database has readings.
+    enabled: ${MTP_SAMPLE_DATA:true}
+    ends-today: ${MTP_SAMPLE_DATA_ENDS_TODAY:true}
+    location: classpath:sample-data/aqmesh_vivacity_manchester_2026-11-03_to_2026-12-02_cleaned.csv

@@ -1,0 +1,18 @@
+# Integration tests run against a dedicated database because they empty its tables first.
+spring:
+  datasource:
+    url: ${MTP_TEST_DB_URL:jdbc:postgresql://localhost:5432/mtp_test}
+    username: ${MTP_TEST_DB_USERNAME:mtp}
+    password: ${MTP_TEST_DB_PASSWORD:mtp}
+
+mtp:
+  database:
+    embedded: false
+  security:
+    jwt:
+      secret: integration-test-signing-secret-0123456789
+    bootstrap-admin:
+      username: admin
+      password: it-admin-password
+  sample-data:
+    enabled: false

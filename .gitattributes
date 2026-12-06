@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# The sample AQMesh and VivaCity exports are kept byte for byte, line endings included.
+*.csv -text
+
+*.png binary
+*.jpg binary
+*.woff binary
+*.woff2 binary
+*.jar binary
