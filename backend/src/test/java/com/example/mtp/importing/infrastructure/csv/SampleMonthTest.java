@@ -8,25 +8,28 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * The month of readings that the dev profile and the static version load (data/README.md) passes
+ * The bundled month of readings (data/README.md) passes
  * the importer's real reading, mapping and screening rules: every line becomes a reading.
  */
 class SampleMonthTest {
 
-    private static final Path MONTH = Path.of("..", "data", "aqmesh_vivacity_manchester_2026-11-03_to_2026-12-02_cleaned.csv");
+    private static final String MONTH = "/sample-data/aqmesh_vivacity_manchester_2026-11-03_to_2026-12-02_cleaned.csv";
 
     @Test
     void everyLineOfTheMonthIsAccepted() throws IOException {
-        var table = new CommonsCsvTableReader().read(Files.readString(MONTH, StandardCharsets.UTF_8));
+        String csv;
+        try (var stream = Objects.requireNonNull(SampleMonthTest.class.getResourceAsStream(MONTH), MONTH)) {
+            csv = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        var table = new CommonsCsvTableReader().read(csv);
         var mapper = new ReadingRowMapper();
         var results = new BatchScreen().screen(table.rows().stream().map(mapper::map).toList());
 
