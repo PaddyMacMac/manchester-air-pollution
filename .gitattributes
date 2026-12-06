@@ -11,3 +11,7 @@
 *.woff binary
 *.woff2 binary
 *.jar binary
+
+# Java is the main application; the TypeScript frontend is not counted in GitHub's language bar.
+*.ts linguist-detectable=false
+*.tsx linguist-detectable=false
