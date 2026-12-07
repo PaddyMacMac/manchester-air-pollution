@@ -73,3 +73,20 @@ for (const width of WIDTHS) {
     }
   })
 }
+
+test('keeps the hero icon aligned when its label wraps', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 900 })
+  await page.route('https://tile.openstreetmap.org/**', (route) => route.abort())
+  await signIn(page)
+  const eyebrow = page.locator('.hero-eyebrow')
+  await eyebrow.evaluate((element) => { element.style.maxWidth = '160px' })
+  const lineCount = await eyebrow.evaluate((element) => {
+    const text = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim())
+    if (!text) return 0
+    const range = document.createRange()
+    range.selectNodeContents(text)
+    return [...range.getClientRects()].filter((rect) => rect.width > 0).length
+  })
+  expect(lineCount).toBeGreaterThan(1)
+  await expect.poll(() => iconsOutOfLine(page), { message: 'wrapped hero label' }).toEqual([])
+})

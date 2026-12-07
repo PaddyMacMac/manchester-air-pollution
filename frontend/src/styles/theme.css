@@ -1563,7 +1563,7 @@ h3 {
 
 .hero-eyebrow {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   margin: 0 0 0.75rem;
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
@@ -1574,6 +1574,10 @@ h3 {
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.25);
   backdrop-filter: blur(6px);
+}
+
+.hero-eyebrow .bi {
+  line-height: inherit;
 }
 
 .hero-title {
