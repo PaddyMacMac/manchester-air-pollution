@@ -1,9 +1,11 @@
-# Manchester Air Pollution Tracker
+<h1><img src="frontend/public/favicon.svg" alt="" width="64" height="64" align="middle"> Manchester Air Pollution Tracker</h1>
 
 Air-quality and traffic dashboard for ten sites in Manchester and Salford. The Java 25/Spring Boot
 backend serves a React and TypeScript frontend and stores readings in PostgreSQL.
 
-![The Manchester Air Pollution Tracker dashboard](docs/screenshots/dashboard.png)
+**Live preview:** https://paddymacmac.github.io/manchester-air-pollution/
+
+![The Manchester Air Pollution Tracker dashboard](docs/screenshots/dashboard-preview.png)
 
 ## Run on Windows
 
