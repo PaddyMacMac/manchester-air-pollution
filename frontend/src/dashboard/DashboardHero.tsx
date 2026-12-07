@@ -18,7 +18,7 @@ export function DashboardHero({ readings, sites, onBrowseReadings, onImport }: P
       <div className="hero-banner-content">
         <p className="hero-eyebrow">
           <Icon name="broadcast-pin" className="me-2" />
-          <span>AQMesh air quality · VivaCity traffic</span>
+          AQMesh air quality · VivaCity traffic
         </p>
         <h1 id="dashboard-title" className="hero-title">
           How clean is Manchester&rsquo;s roadside air?

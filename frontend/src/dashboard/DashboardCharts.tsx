@@ -34,7 +34,7 @@ interface Props {
   readonly onComparisonChange: (metricCode: string) => void
   /** What the figures are for (variable, places, dates, guide), with a way to the filters. */
   readonly scope: ReactNode
-  /** The search and filter panel: placed right above the charts it drives. */
+  /** The search and filter fields: at the top of the card of sites over time, the first chart they drive. */
   readonly filters: ReactNode
 }
 
@@ -61,14 +61,13 @@ export function DashboardCharts({ data, busy, catalog, metric, guide, limits, bu
         <KpiTiles overview={data.overview} metric={metric} guide={guide} limits={limits} locations={data.locations} />
       </DashboardSection>
 
-      {filters}
 
       <DashboardSection
         id="section-sites"
         title="How has each site changed over time?"
         lead="See every site together on the same scale, highest average first, or one site on its own with its figures, next to the average of all sites."
       >
-        <SiteChartCard series={data.series} locations={data.locations} metric={metric} bucket={bucket} limits={limits} legend={legend} busy={busy} />
+        <SiteChartCard series={data.series} locations={data.locations} metric={metric} bucket={bucket} limits={limits} legend={legend} busy={busy} filters={filters} />
       </DashboardSection>
 
       <DashboardSection

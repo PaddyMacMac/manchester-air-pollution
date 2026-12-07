@@ -8,10 +8,12 @@ type View = 'chart' | 'table'
 interface Props extends Omit<PanelProps, 'className' | 'headingLevel'> {
   /** The same data as a table: every chart has an accessible twin. */
   readonly table: () => ReactNode
+  /** Above the chart or table, whichever is shown: controls that belong with it. */
+  readonly top?: ReactNode
 }
 
 /** A panel that shows a chart, or the same figures as a table. */
-export function ChartCard({ icon, title, subtitle, actions, busy, table, children }: Props) {
+export function ChartCard({ icon, title, subtitle, actions, busy, table, top, children }: Props) {
   const [view, setView] = useState<View>('chart')
   const name = useId()
 
@@ -43,7 +45,10 @@ export function ChartCard({ icon, title, subtitle, actions, busy, table, childre
         </>
       }
     >
-      <Card.Body className="pt-2">{view === 'chart' ? children : <div className="table-responsive chart-table">{table()}</div>}</Card.Body>
+      <Card.Body className="pt-2">
+        {top}
+        {view === 'chart' ? children : <div className="table-responsive chart-table">{table()}</div>}
+      </Card.Body>
     </Panel>
   )
 }

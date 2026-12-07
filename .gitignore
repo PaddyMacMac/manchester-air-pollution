@@ -9,6 +9,7 @@ frontend/node_modules/
 frontend/.node/
 frontend/dist/
 frontend/dist-demo/
+frontend/dist-website/
 
 # IntelliJ IDEA: project files are generated from the Maven POMs on import.
 # Shared run configurations live in .run/ and are committed.

@@ -11,6 +11,7 @@
     "build:demo": "tsc -b && vite build --mode demo --outDir dist-demo --base ./",
     "preview:demo": "vite preview --outDir dist-demo --port 4174 --strictPort",
     "preview": "vite preview",
+    "package:website": "node scripts/package-website.mjs",
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "test": "vitest run",

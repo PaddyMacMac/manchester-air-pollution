@@ -1,0 +1,48 @@
+name: Deploy to GitHub Pages
+
+# Builds the site and publishes dist/ to GitHub Pages on every push to main, and from the Actions
+# tab (Run workflow). Turn Pages on once in Settings > Pages > Build and deployment > Source:
+# GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: npm install
+      - name: Unit and component tests
+        run: npm test
+      - name: Build into dist/
+        run: npm run build
+      - run: touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

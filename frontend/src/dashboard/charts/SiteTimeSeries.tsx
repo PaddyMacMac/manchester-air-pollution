@@ -49,6 +49,8 @@ interface Props {
   /** The health-level key, shown above the chart. */
   readonly legend: ReactNode
   readonly busy: boolean
+  /** The search and filter fields, at the top of the card: they choose what the chart shows. */
+  readonly filters?: ReactNode
 }
 
 /** Up to this many points (a month of daily averages) each one is marked in the colour of its level. */
@@ -63,7 +65,7 @@ type SitesShown = 'all' | 'one'
  * draw tinted bands (green up to the safe level, amber up to the high level, red above it) and a
  * dashed line for the average of all sites.
  */
-export function SiteChartCard({ series, locations, metric, bucket, limits, legend, busy }: Props) {
+export function SiteChartCard({ series, locations, metric, bucket, limits, legend, busy, filters }: Props) {
   const ranked = rankedSites(locations, series)
   const [shown, setShown] = useState<SitesShown>('all')
   const [chosenId, setChosenId] = useState<string | undefined>(undefined)
@@ -152,6 +154,7 @@ export function SiteChartCard({ series, locations, metric, bucket, limits, legen
           title={`${metric.label} over time`}
           subtitle={`${metric.unit}, ${BUCKET_PHRASES[bucket]} · same scale on every chart · UK time`}
           busy={busy}
+          top={filters}
           actions={sitesSwitch}
           table={() => <AllSitesTable sites={ranked} series={series} averages={averages} metric={metric} />}
         >
@@ -180,6 +183,7 @@ export function SiteChartCard({ series, locations, metric, bucket, limits, legen
         title={`${metric.label} over time`}
         subtitle={`${metric.unit}, ${BUCKET_PHRASES[bucket]} · UK time`}
         busy={busy}
+        top={filters}
         actions={
           <>
             {sitesSwitch}

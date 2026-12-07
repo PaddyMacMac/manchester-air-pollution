@@ -181,3 +181,15 @@ test('maps the sensors with their latest readings and Manchester landmarks', asy
   await page.getByRole('group', { name: 'Show on the map' }).getByText('Average').click()
   await expect(map.getByRole('button', { name: 'Princess Road / Moss Side: average 39.2 µg/m³, warning' })).toBeVisible()
 })
+
+test('keeps the search and filter fields with the charts they change, and leads to them', async ({ page }) => {
+  const sites = page.getByRole('region', { name: 'How has each site changed over time?' })
+  await expect(sites.getByRole('heading', { name: 'Search and filter' })).toBeVisible()
+  await expect(sites.getByRole('heading', { name: 'Nitrogen dioxide over time' })).toBeVisible()
+
+  const scope = page.getByRole('note', { name: 'What these figures are for' })
+  await expect(scope).toContainText('Nitrogen dioxide')
+  await expect(scope).toContainText('All locations (10)')
+  await scope.getByRole('button', { name: 'Change filters' }).click()
+  await expect(sites.getByRole('combobox', { name: 'Environmental variable' })).toBeInViewport()
+})

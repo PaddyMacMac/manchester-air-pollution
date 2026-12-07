@@ -46,10 +46,11 @@ export function DashboardPage({ catalog, settings, onSettingsChange, dataVersion
   }
   const readings = catalog.sensors.reduce((sum, sensor) => sum + sensor.readingCount, 0)
   const toFilters = () => filterPanel.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  // Right above the charts it drives; the line under "Is the air safe?" says what it is set to.
-  const filters = (
+  // In the card of sites over time once the charts are there; a card of its own while they load.
+  // The line under "Is the air safe?" says what it is set to.
+  const filters = (embedded: boolean) => (
     <div ref={filterPanel} className="filter-anchor">
-      <FilterPanel settings={settings} onChange={onSettingsChange} catalog={catalog} page="dashboard" />
+      <FilterPanel settings={settings} onChange={onSettingsChange} catalog={catalog} page="dashboard" embedded={embedded} />
     </div>
   )
 
@@ -57,7 +58,7 @@ export function DashboardPage({ catalog, settings, onSettingsChange, dataVersion
     <>
       <DashboardHero readings={readings} sites={catalog.sensors.length} onBrowseReadings={onGoToReadings} onImport={onGoToImport} />
       <DashboardGuide onGoToReadings={onGoToReadings} onGoToImport={onGoToImport} />
-      {!query.data && filters}
+      {!query.data && filters(false)}
       <FilterBar settings={settings} onChange={onSettingsChange} catalog={catalog} panel={filterPanel} />
       {query.status === 'error' && <ErrorAlert onRetry={query.reload}>The dashboard could not be loaded: {query.error}</ErrorAlert>}
       {query.data ? (
@@ -83,7 +84,7 @@ export function DashboardPage({ catalog, settings, onSettingsChange, dataVersion
               </Button>
             </div>
           }
-          filters={filters}
+          filters={filters(true)}
         />
       ) : (
         query.status === 'loading' && <Loading label="Loading readings…" />

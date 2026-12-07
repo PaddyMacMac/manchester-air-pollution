@@ -58,7 +58,10 @@ Built by [clairetech.uk](https://clairetech.uk).
 
 **Search and filter**
 - One *Search and filter* panel scopes the dashboard and the readings table alike, in the order
-  what, where, when:
+  what, where, when. On the dashboard it sits at the top of the card of sites over time, under the
+  section's heading, so the fields sit next to the first chart they change; a line under *Is the
+  air safe?* says what they are set to and has a button that leads to them. On the readings page
+  it is a card of its own above the table:
   - **Environmental variable:** 8 pollutants and 4 weather variables from AQMesh, 2 traffic variables
     from VivaCity, and 2 for the AQMesh pods' health.
   - **Location:** a search box over a list prefilled with every site. Type part of a place, a
@@ -508,14 +511,23 @@ web host, and it also opens straight from disk: double-click `index.html`.
 ```bash
 cd frontend
 npm ci
-npm run build:demo      # writes the site to dist-demo/
-npm run preview:demo    # serves it on http://localhost:4174
+npm run build:demo        # writes the site to dist-demo/
+npm run preview:demo      # serves it on http://localhost:4174
+npm run package:website   # the site as a standalone Vite project, in dist-website/
 ```
+
+`npm run package:website` (`frontend/scripts/package-website.mjs`) writes
+`dist-website/manchester-air-pollution-website/`: the same source in the usual Vite layout, with
+`npm run dev`, `npm run build` (into `dist/`), `npm run preview`, `npm test` and `npm run lint`, its
+unit tests, a GitHub Pages workflow, a README (from `frontend/website/`), two screenshots, and a
+ready-built `dist/`. It is the version to put in a repository or a portfolio of its own. The browser
+tests stay in this repository, as they use its scripts.
 
 Publishing:
 
 - **cPanel:** in File Manager, open `public_html`, create a folder (for example
-  `manchester-air-pollution`) and upload the contents of `dist-demo/`: `index.html`, `favicon.svg` and the `assets` folder. Zipping them, uploading the zip and
+  `manchester-air-pollution`) and upload the contents of `dist-demo/` (or of the website project's
+  `dist/`): `index.html`, `favicon.svg` and the `assets` folder. Zipping them, uploading the zip and
   choosing Extract is quickest. The dashboard is then at
   `https://your-domain/manchester-air-pollution/`.
 - **GitHub Pages, from this repository:** in Settings > Pages > Build and deployment, set Source to
